@@ -28,7 +28,6 @@
 git clone https://github.com/PlutonAleksandr/wine-stat-analysis.git
 cd wine-stat-analysis
 
-# Создаём виртуальное окружение (рекомендуется)
 python -m venv .venv
 .venv\Scripts\activate      # Windows
 # source .venv/bin/activate  # Linux / macOS
