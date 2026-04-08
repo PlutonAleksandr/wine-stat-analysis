@@ -36,7 +36,6 @@ class PanelInterface:
         self.corr_result = pn.Column()
         self.reg_result = pn.Column()
 
-        # События
         self.file_input.param.watch(self.load_file, 'value')
         self.btn_limit.on_click(self.limit_table_rows)
         self.btn_normalize.on_click(self.normalize_table)
@@ -48,19 +47,16 @@ class PanelInterface:
 
     def load_file(self, event):
         try:
-            # Прочитать данные из байтового потока
             file_bytes = event.new
             if not file_bytes:
                 self.info_pane.object = "⚠️ Файл не выбран."
                 return
 
             df = pd.read_csv(io.BytesIO(file_bytes),
-                             encoding='utf-8')  # при необходимости можно попробовать другие кодировки
+                             encoding='utf-8')
 
-            # Заново создать менеджер
             self.manager = TableManager(df)
 
-            # Обновить интерфейс
             self.df_pane.object = self.manager.df
             self.column_selector.options = list(self.manager.columns.keys())
             self.column_selector.value = None
@@ -70,7 +66,6 @@ class PanelInterface:
             self.corr_result.clear()
             self.reg_result.clear()
 
-            # Очистка виджета, чтобы можно было загрузить тот же файл заново
             self.file_input.value = None
 
         except Exception as e:
@@ -176,7 +171,6 @@ class PanelInterface:
             self.append_info(self.reg_result, "MAE", info["MAE"])
             self.append_info(self.reg_result, "Таблица для критериев", info["Таблица для критериев"])
 
-            # Ввод значений
             input_fields = []
             input_column = pn.Column()
             for i in range(1, len(regression_coeffs)):

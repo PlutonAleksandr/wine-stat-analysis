@@ -14,7 +14,7 @@ from statistic_beckend.t_student import get_crit_t
 
 class TableManager:
     def __init__(self, df: pd.DataFrame):
-        self.df = df.select_dtypes(include=[np.number])  # Оставляем только числовые данные
+        self.df = df.select_dtypes(include=[np.number])
 
         self.columns = {col: Column(col, self.df[col].dropna().tolist()) for col in self.df.columns}
 

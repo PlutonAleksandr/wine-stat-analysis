@@ -2,7 +2,6 @@ import pandas as pd
 import panel as pn
 pn.extension()
 
-# Основная функция конвертации
 def convert_file(input_path, output_path, read_encoding, write_encoding, direction):
     try:
         if direction == 'Excel → CSV':
@@ -37,7 +36,6 @@ output_filename = pn.widgets.TextInput(name="Имя выходного файл�
 convert_button = pn.widgets.Button(name="🚀 Конвертировать", button_type="success")
 output_display = pn.pane.Markdown("")
 
-# Обработчик
 def run_conversion(event):
     if not file_input.value or not output_filename.value:
         output_display.object = "⚠️ Пожалуйста, выберите файл и введите имя выходного файла."
@@ -59,7 +57,6 @@ def run_conversion(event):
 
 convert_button.on_click(run_conversion)
 
-# Интерфейс
 app = pn.Column(
     "## 🔁 Конвертер Excel ⇄ CSV с выбором кодировки",
     file_input,
@@ -73,4 +70,3 @@ app = pn.Column(
 
 app.servable()
 
-# panel serve converter.py

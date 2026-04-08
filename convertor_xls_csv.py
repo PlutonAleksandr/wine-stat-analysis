@@ -12,8 +12,6 @@ def convert_csv_to_xls(input_csv, output_xls):
     df.to_excel(output_xls, index=False)
     print(f"Файл {input_csv} успешно конвертирован в {output_xls}")
 
-# Примеры использования
-# name = 'ДанныеМатСтат.xlsx'
+
 name = 'Turukin.xlsx.csv.xlsx'
 convert_xls_to_csv(name, f"{name}.csv")
-# convert_csv_to_xls(name, f"{name}.xlsx")

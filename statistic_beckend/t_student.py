@@ -13,7 +13,6 @@ def get_crit_t(value: int, alpha: float = 0.05, table_path: str = None) -> float
     :return: Критическое значение t.
     """
     if table_path is None:
-        # Определяем путь относительно текущего файла (надежно при любом запуске)
         base_dir = os.path.dirname(os.path.abspath(__file__))
         table_path = os.path.join(base_dir, "t_crit.csv")
 

@@ -24,8 +24,8 @@ class StringTable:
         return pn.widgets.DataFrame(self.df, name="Таблица данных", width=w, height=h)
 
     def __str__(self):
-        pd.options.display.max_rows = None  # Показывать все строки
-        pd.options.display.max_columns = None  # Показывать все столбцы
+        pd.options.display.max_rows = None
+        pd.options.display.max_columns = None
         return self.df.to_string()
 
     def __repr__(self):

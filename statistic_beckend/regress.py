@@ -29,7 +29,7 @@ def get_fisher_value(v1_input, v2_input, fisher_path: str = None)->float:
 
     v2_list = fisher_data["v2"][chosen_v2_key]
     if index_in_v1 >= len(v2_list):
-        index_in_v1 = len(v2_list) - 1  # защита от выхода за границы
+        index_in_v1 = len(v2_list) - 1
 
     value = v2_list[index_in_v1]
 
@@ -45,17 +45,14 @@ def linear_regression_coefficients(data, y_index):
     """
     data = np.array(data, dtype=float)
 
-    # Транспонируем: строки — наблюдения, столбцы — параметры
     data = data.T
 
     Y = data[:, y_index].reshape(-1, 1)
     X = np.delete(data, y_index, axis=1)
 
-    # Добавляем столбец единиц для свободного члена
     ones = np.ones((X.shape[0], 1))
     X = np.hstack((ones, X))
 
-    # Обычная формула МНК через обратную матрицу
     Xt = X.T
     XtX = Xt @ X
 
@@ -117,7 +114,7 @@ def t_statistics(data, y_index):
     return: список t-статистик для каждого коэффициента
     """
     data = np.array(data, dtype=float)
-    data = data.T  # теперь строки — наблюдения
+    data = data.T
 
     Y = data[:, y_index].reshape(-1, 1)
     X = np.delete(data, y_index, axis=1)
@@ -125,25 +122,20 @@ def t_statistics(data, y_index):
     n = X.shape[0]
     k = X.shape[1]
 
-    # Добавим столбец единиц
     ones = np.ones((n, 1))
     X = np.hstack((ones, X))
 
-    # МНК
     Xt = X.T
     XtX_inv = np.linalg.inv(Xt @ X)
     b = XtX_inv @ Xt @ Y
     Y_hat = X @ b
 
-    # Остатки и оценка дисперсии
     residuals = Y - Y_hat
     s_squared = (residuals.T @ residuals) / (n - k - 1)
     s_squared = s_squared.item()  # преобразуем в скаляр
 
-    # Стандартные ошибки коэффициентов:
     se = np.sqrt(np.diag(s_squared * XtX_inv))
 
-    # t-статистики:
     t_values = b.flatten() / se
 
     return t_values.tolist()
